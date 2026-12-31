@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2561 >>
+stream
+BT
+/F1 16 Tf 1 0 0 1 54 750 Tm (SOVARIS - PRIVATE AI READINESS CHECKLIST) Tj
+/F1 10 Tf 1 0 0 1 54 732 Tm (Open-source AI engineering & integration | Fine-tuned underneath) Tj
+/F1 10 Tf 1 0 0 1 54 718 Tm (--------------------------------------------------------------------------) Tj
+/F1 12 Tf 1 0 0 1 54 695 Tm (1. WORKFLOW & PAYBACK SCOPE) Tj
+/F1 10 Tf 1 0 0 1 54 678 Tm ([ ] Identify one recurring workflow with measurable monthly cost or manual hours.) Tj
+/F1 10 Tf 1 0 0 1 54 663 Tm ([ ] Assign one operational owner who reviews accuracy and approves rollout.) Tj
+/F1 10 Tf 1 0 0 1 54 648 Tm ([ ] Document current monthly AI subscriptions, API token spend, or manual effort.) Tj
+/F1 10 Tf 1 0 0 1 54 633 Tm ([ ] Agree on target payback period \(e.g. $10,000 setup + $200/mo vs $1,200/mo\).) Tj
+/F1 12 Tf 1 0 0 1 54 605 Tm (2. OPEN-SOURCE MODEL & EVALUATION DATASET) Tj
+/F1 10 Tf 1 0 0 1 54 588 Tm ([ ] Gather 50-200 real approved examples plus difficult edge cases.) Tj
+/F1 10 Tf 1 0 0 1 54 573 Tm ([ ] Keep a held-out evaluation slice untouched during fine-tuning.) Tj
+/F1 10 Tf 1 0 0 1 54 558 Tm ([ ] Benchmark candidate open-weight models \(Llama 3.3, Qwen3, Mistral, DeepSeek-R1\).) Tj
+/F1 10 Tf 1 0 0 1 54 543 Tm ([ ] Measure accuracy, edit rate, safe refusal rate, and latency on target hardware.) Tj
+/F1 12 Tf 1 0 0 1 54 515 Tm (3. SYSTEM INTEGRATION & HUMAN APPROVAL GATES) Tj
+/F1 10 Tf 1 0 0 1 54 498 Tm ([ ] Map read-only vs write-approved endpoints across ERP, CRM, and databases.) Tj
+/F1 10 Tf 1 0 0 1 54 483 Tm ([ ] Enforce department and role-based permissions before context reaches the model.) Tj
+/F1 10 Tf 1 0 0 1 54 468 Tm ([ ] Require clickable source citations for policy and knowledge retrieval.) Tj
+/F1 10 Tf 1 0 0 1 54 453 Tm ([ ] Route uncertain outputs and external actions through human review gates.) Tj
+/F1 12 Tf 1 0 0 1 54 425 Tm (4. INFRASTRUCTURE, SECURITY & GOVERNANCE) Tj
+/F1 10 Tf 1 0 0 1 54 408 Tm ([ ] Choose target perimeter: On-Premise servers, Private Cloud VPC, or Hybrid.) Tj
+/F1 10 Tf 1 0 0 1 54 393 Tm ([ ] Test both authorized requests and blocked cross-department access.) Tj
+/F1 10 Tf 1 0 0 1 54 378 Tm ([ ] Configure audit logs, encrypted backups, and verified restore rehearsals.) Tj
+/F1 10 Tf 1 0 0 1 54 363 Tm ([ ] Confirm commercial open-source licence terms and upgrade rollback path.) Tj
+/F1 10 Tf 1 0 0 1 54 340 Tm (--------------------------------------------------------------------------) Tj
+/F1 9 Tf 1 0 0 1 54 322 Tm (Sovaris | https://sovaris.ai | Request a free AI cost assessment anytime.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002854 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2924
+%%EOF

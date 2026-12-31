@@ -1,0 +1,19 @@
+{
+  "demo_enquiries": [
+    {
+      "id": "e5e02c6b-a0aa-4e86-9fd6-2d22da6b86e4",
+      "name": "Siddharth Yadav",
+      "company": "Kodanda Pvt LTD",
+      "work_email": "siddhartyadav33@gmail.com",
+      "purpose": "assessment",
+      "workflow": "Whatshup?",
+      "created_at": "2026-12-31T09:39:55.019Z"
+    }
+  ],
+  "site_event_counts": {
+    "calculator": 0,
+    "demo": 0,
+    "checklist": 0,
+    "guide": 0
+  }
+}
