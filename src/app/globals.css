@@ -1057,3 +1057,37 @@ input[type="range"] {
     transform: translateY(0);
   }
 }
+
+/* Responsive Moving Canvas & Touch Hover Safeguard */
+.arm-canvas-shell {
+  max-width: 1380px;
+  margin-inline: auto;
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(6, 6, 6, 0.92);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.arm-canvas-sidebar {
+  border-bottom: 1px solid var(--line-dark);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+}
+@media (min-width: 860px) {
+  .arm-canvas-shell {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .arm-canvas-sidebar {
+    border-right: 1px solid var(--line-dark);
+    border-bottom: 0;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .arm-hover-float {
+    display: none !important;
+  }
+}

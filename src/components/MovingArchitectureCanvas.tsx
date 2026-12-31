@@ -106,17 +106,7 @@ export function MovingArchitectureCanvas({
         padding: "24px 20px",
       }}
     >
-      <div
-        style={{
-          maxWidth: 1380,
-          marginInline: "auto",
-          border: "1px solid var(--line-dark-strong)",
-          background: "rgba(6, 6, 6, 0.92)",
-          position: "relative",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-        }}
-      >
+      <div className="arm-canvas-shell">
         {/* Decorative top-left hatch + rotated HOST right + AUTO bottom-left */}
         <span
           className="a-mono-sm"
@@ -134,18 +124,7 @@ export function MovingArchitectureCanvas({
         </span>
 
         {/* Left Sidebar: Orbitron AI AGENT / AI CHAT + You Cursor + STACK */}
-        <div
-          style={{
-            borderRight: "1px solid var(--line-dark)",
-            padding: 20,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            gap: 24,
-            maxWidth: 290,
-            position: "relative",
-          }}
-        >
+        <div className="arm-canvas-sidebar">
           <div style={{ display: "grid", gap: 16 }}>
             {/* Top decorative white bracket + hatch */}
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -261,7 +240,6 @@ export function MovingArchitectureCanvas({
         {/* Right Moving Node-Graph Canvas */}
         <div
           style={{
-            gridColumn: "span 2",
             padding: 20,
             display: "grid",
             gap: 24,

@@ -7,12 +7,26 @@ import { useModals } from "./ModalContext";
 
 export function IndustryHoverRows({ dark = false }: { dark?: boolean }) {
   const { openEnquiryModal } = useModals();
+  const [canHover, setCanHover] = useState(false);
   const [hovered, setHovered] = useState<IndustryItem | null>(null);
   const floatRef = useRef<HTMLDivElement | null>(null);
   const targetPos = useRef({ x: 0, y: 0 });
   const currentPos = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setCanHover(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!canHover) {
+      setHovered(null);
+      return;
+    }
+
     let rafId = 0;
     const tick = () => {
       currentPos.current.x += (targetPos.current.x - currentPos.current.x) * 0.18;
@@ -31,10 +45,20 @@ export function IndustryHoverRows({ dark = false }: { dark?: boolean }) {
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
+
+    const clearHover = () => setHovered(null);
+    window.addEventListener("scroll", clearHover, { passive: true });
+    window.addEventListener("touchstart", clearHover, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", clearHover);
+      window.removeEventListener("touchstart", clearHover);
+    };
+  }, [canHover]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (!canHover) return;
     targetPos.current = { x: e.clientX, y: e.clientY };
   };
 
@@ -51,13 +75,17 @@ export function IndustryHoverRows({ dark = false }: { dark?: boolean }) {
             transition: "background-color var(--dur-2) var(--ease-lux)",
           }}
           onMouseEnter={(e) => {
+            if (!canHover) return;
             targetPos.current = { x: e.clientX, y: e.clientY };
             if (!hovered) {
               currentPos.current = { x: e.clientX, y: e.clientY };
             }
             setHovered(ind);
           }}
-          onMouseLeave={() => setHovered((prev) => (prev?.slug === ind.slug ? null : prev))}
+          onMouseLeave={() => {
+            if (!canHover) return;
+            setHovered((prev) => (prev?.slug === ind.slug ? null : prev));
+          }}
         >
           <div className="arm-grid" style={{ alignItems: "center" }}>
             <div className="arm-col-1 arm-pad" style={{ display: "grid", gap: 4 }}>
@@ -112,62 +140,58 @@ export function IndustryHoverRows({ dark = false }: { dark?: boolean }) {
         </div>
       ))}
 
-      {/* Floating Cursor-Following Preview Card */}
-      <div
-        ref={floatRef}
-        aria-hidden="true"
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: 290,
-          height: 184,
-          zIndex: 95,
-          pointerEvents: "none",
-          opacity: hovered ? 1 : 0,
-          scale: hovered ? "1" : "0.92",
-          transition: "opacity 0.28s var(--ease-lux), scale 0.35s var(--ease-lux)",
-          background: "#060606",
-          border: "1px solid rgba(255,255,255,0.28)",
-          boxShadow: "0 24px 48px rgba(6,6,6,0.35)",
-          overflow: "hidden",
-        }}
-      >
-        {hovered && (
-          <>
-            <img
-              src={`/industries/${hovered.slug}.jpg`}
-              alt=""
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                display: "block",
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                background:
-                  "linear-gradient(180deg, rgba(6,6,6,0.05) 35%, rgba(6,6,6,0.88) 100%)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "flex-end",
-                padding: "10px 12px",
-                gap: 2,
-              }}
-            >
-              <span className="a-mono-sm" style={{ color: "rgba(255,255,255,0.7)", fontSize: 10 }}>
-                // {hovered.topic}
-              </span>
-              <span style={{ color: "#ffffff", fontSize: 13, fontWeight: 500 }}>
-                {hovered.name}
-              </span>
-            </div>
-          </>
-        )}
-      </div>
+      {/* Floating Cursor-Following Preview Card (Desktop fine-pointer hover only) */}
+      {canHover && hovered && (
+        <div
+          ref={floatRef}
+          className="arm-hover-float"
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: 290,
+            height: 184,
+            zIndex: 95,
+            pointerEvents: "none",
+            background: "#060606",
+            border: "1px solid rgba(255,255,255,0.28)",
+            boxShadow: "0 24px 48px rgba(6,6,6,0.35)",
+            overflow: "hidden",
+          }}
+        >
+          <img
+            src={`/industries/${hovered.slug}.jpg`}
+            alt=""
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(180deg, rgba(6,6,6,0.05) 35%, rgba(6,6,6,0.88) 100%)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "flex-end",
+              padding: "10px 12px",
+              gap: 2,
+            }}
+          >
+            <span className="a-mono-sm" style={{ color: "rgba(255,255,255,0.7)", fontSize: 10 }}>
+              // {hovered.topic}
+            </span>
+            <span style={{ color: "#ffffff", fontSize: 13, fontWeight: 500 }}>
+              {hovered.name}
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
